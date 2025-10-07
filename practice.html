@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>StudyQuiz — Ứng dụng trắc nghiệm học tập</title>
+  <link rel="stylesheet" href="pra.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">SQ</div>
+        <div>
+          <h1>StudyQuiz</h1>
+          <p>Mỗi phút học tập đều đáng giá.</p>
+        </div>
+      </div>
+
+      <div class="menu" role="navigation" aria-label="main menu">
+        <button id="menuHome" class="active">Trang chủ</button>
+        <button id="menuHistory">Lịch sử</button>
+        <button id="menuSettings">Cài đặt</button>
+        <button id="out">Quay trở lại</button>
+      </div>
+      <div>
+        <div class="admin-container">
+    <button id="admin-btn">Thêm câu hỏi</button>
+
+    <div id="admin-panel" style="display: none;">
+        <h2>Thêm câu hỏi mới</h2>
+        <input type="text" id="new-question" placeholder="Nhập câu hỏi...">
+        
+        <input type="text" id="optionA" placeholder="Đáp án A">
+        <input type="text" id="optionB" placeholder="Đáp án B">
+        <input type="text" id="optionC" placeholder="Đáp án C">
+        <input type="text" id="optionD" placeholder="Đáp án D">
+
+        <select id="correct-answer">
+            <option value="A">Đáp án đúng: A</option>
+            <option value="B">Đáp án đúng: B</option>
+            <option value="C">Đáp án đúng: C</option>
+            <option value="D">Đáp án đúng: D</option>
+        </select>
+
+        <button id="add-question-btn">➕ Thêm câu hỏi</button>
+    </div>
+</div>
+    
+      </div>
+      <div class="profile-box">
+        <input id="displayName" placeholder="Tên của bạn (tùy chọn)" />
+        <div class="profile-row">
+          <button id="saveName" class="btn ghost">Lưu</button>
+          <button id="toggleTheme" class="btn">Dark</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <div class="header-row">
+        <div class="title-block">
+          <h2>Ứng dụng luyện trắc nghiệm</h2>
+          <p class="muted">Chọn môn, làm bài, nhận kết quả — Lưu lịch sử làm bài tự động.</p>
+        </div>
+        <div>
+          <div style="text-align:right">
+            <div id="greeting">Xin chào!</div>
+            <small class="muted" id="subGreeting">Hãy bắt đầu luyện tập nào.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <!-- left column -->
+        <section>
+          <div class="panel">
+            <h3 style="margin:0 0 8px 0">Chọn môn để bắt đầu</h3>
+            <div class="subjects-grid" id="subjectsGrid">
+              <!-- Subject cards injected by JS -->
+            </div>
+
+            <div class="controls-row">
+              <button id="shuffleBtn" class="control">🔀 Đổi đề ngẫu nhiên</button>
+              <button id="resetProgressBtn" class="control">⟲ Đặt lại tiến trình</button>
+              <button id="clearHistoryBtn" class="control">🧾 Xóa lịch sử</button>
+            </div>
+
+            <div class="quiz-area" id="quizArea" aria-live="polite" aria-atomic="true">
+              <!-- Quiz header -->
+              <div id="quizHeader" style="display:none;">
+                <div class="quiz-header">
+                  <div>
+                    <div class="quiz-title" id="quizTitle">Môn</div>
+                    <div style="font-size:13px;color:var(--muted)" id="quizMeta">0 câu • 0 / 0</div>
+                  </div>
+                  <div style="text-align:right">
+                    <div id="scoreSummary" style="font-weight:800"></div>
+                    <small class="muted" id="timerText">—</small>
+                  </div>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+              </div>
+
+              <!-- Questions container -->
+              <div id="questionsContainer"></div>
+
+              <div class="action-row" id="quizActions" style="display:none;">
+                <button id="prevBtn" class="control">← Trước</button>
+                <button id="nextBtn" class="control">Sau →</button>
+                <button id="submitBtn" class="btn">Nộp bài</button>
+                <button id="restartBtn" class="btn ghost" style="display:none">Làm lại</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- right column -->
+        <aside class="sidepanel">
+          <div class="card-small">
+            <div class="stat">
+              <div>
+                <div class="muted">Điểm tổng</div>
+                <strong id="totalScore">0</strong>
+              </div>
+              <div style="text-align:right">
+                <div class="muted">Bài đã làm</div>
+                <strong id="totalAttempts">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-small">
+            <div class="muted">Lịch sử làm bài</div>
+            <div class="history-list" id="historyList">
+              <!-- history items -->
+            </div>
+          </div>
+
+          <div class="card-small">
+            <div class="muted">Mẹo nhanh</div>
+            <ul style="margin:10px 0 0 16px; padding:0; color:var(--muted); font-size:13px">
+              <li>Học ngắt quãng: 25 phút tập trung.</li>
+              <li>Đọc kỹ đề trước khi trả lời.</li>
+              <li>Chọn đáp án tối ưu nếu không chắc chắn.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
+<script src="pra.js"></script>

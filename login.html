@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="firebase.js"></script>
+</head>
+<body>
+  <div class="box">
+    <h2>Đăng nhập</h2>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Mật khẩu" required>
+    <button id="loginBtn">Đăng nhập</button>
+    <div class="link">
+      <p>Chưa có tài khoản? <a href="register.html">Đăng ký</a></p>
+    </div>
+  </div>
+
+  <script type="module">
+    import { auth, signInWithEmailAndPassword } from './firebase.js';
+
+    const loginBtn = document.getElementById("loginBtn");
+    loginBtn.addEventListener("click", async () => {
+      console.log("dwdwdw")
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      try {
+        const userCredential = await signInWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
+        alert("Xin chào " + (user.displayName || "bạn") + "!");
+        window.location.href = "index.html"
+      } catch (error) {
+        alert("Lỗi: " + error.message);
+      }
+    });
+  </script>
+</body>
+</html>
+<link rel="stylesheet" href="style.css">
+<script src="firebase.js"></script>

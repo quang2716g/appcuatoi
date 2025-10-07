@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng ký</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="firebase.js"></script>
+  </head>
+  <body>
+    <div class="box">
+      <h2>Tạo tài khoản</h2>
+      <input type="text" id="name" placeholder="Tên của bạn" required />
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="password" id="password" placeholder="Mật khẩu" required />
+      <button id="signupBtn">Đăng ký</button>
+      <div class="link">
+        <p>Đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
+      </div>
+    </div>
+
+    <script type="module">
+      import { auth, db, createUserWithEmailAndPassword, updateProfile, collection, addDoc } from "./firebase.js";
+
+      const signupButton = document.getElementById("signupBtn");
+
+      signupButton.addEventListener("click", async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value.trim();
+
+        try {
+          // Đăng ký user vào Auth
+          const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+          const user = userCredential.user;
+
+          // Cập nhật tên hiển thị
+          await updateProfile(user, { displayName: name });
+
+          // Lưu vào Firestore 
+          await addDoc(collection(db, "users"), {
+            uid: user.uid,
+            name: name,
+            email: email,
+            password: password, 
+            createdAt: new Date()
+          });
+
+          alert("Đăng ký thành công!");
+          window.location.href = "login.html"; // chuyển qua trang login
+        } catch (error) {
+          alert("Lỗi: " + error.message);
+        }
+      });
+    </script>
+  </body>
+</html>

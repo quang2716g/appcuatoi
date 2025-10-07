@@ -1,0 +1,199 @@
+:root{
+  --bg: linear-gradient(135deg,#6a85f1 0%, #8e67d0 50%, #7e54c2 100%);
+  --glass: rgba(255,255,255,.12);
+  --card-bg: rgba(255,255,255,.18);
+  --text: #f6f7fb;
+  --muted: #cfd3ff;
+  --primary: #ffffff;
+  --accent: #00e0a1;
+  --danger: #ff6b88;
+  --shadow: 0 12px 40px rgba(10,10,40,.25);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text);
+  background: var(--bg) fixed;
+  background-size: 200% 200%;
+  animation: drift 16s ease-in-out infinite;
+}
+
+@keyframes drift {
+  0%{background-position: 0% 0%}
+  50%{background-position: 100% 100%}
+  100%{background-position: 0% 0%}
+}
+
+.app{display:grid; grid-template-columns: 300px 1fr; min-height:100%}
+
+/* Sidebar */
+.sidebar{
+  padding:22px;
+  backdrop-filter: blur(16px);
+  background: var(--glass);
+  border-right: 1px solid rgba(255,255,255,.12);
+}
+
+.brand{display:flex; gap:12px; align-items:center; margin-bottom:18px}
+.logo{font-size:28px}
+.title h1{font-size:22px; margin:0}
+.title p{margin:2px 0 0; color:var(--muted); font-size:13px}
+
+.nav{display:flex; flex-direction:column; gap:8px; margin:18px 0 24px}
+.nav a{
+  color:var(--text); text-decoration:none; padding:10px 12px;
+  border-radius:10px; transition:.2s; border:1px solid transparent;
+}
+.nav a:hover{ background:var(--card-bg); border-color:rgba(255,255,255,.15)}
+
+.profile{display:flex; gap:8px; flex-direction:column}
+.profile input{
+  background:rgba(255,255,255,.14); color:var(--text);
+  border:1px solid rgba(255,255,255,.2); border-radius:10px;
+  padding:10px 12px; outline:none;
+}
+
+/* Main */
+.main{padding:28px; display:flex; flex-direction:column; gap:24px}
+.topbar{display:flex; justify-content:space-between; align-items:center; gap:18px}
+.topbar .muted{color:var(--muted)}
+.quote{display:flex; align-items:center; gap:8px; max-width:540px}
+
+.grid{
+  display:grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap:24px;
+}
+
+.card{
+  background: var(--card-bg);
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius:18px;
+  box-shadow: var(--shadow);
+  padding:18px;
+  position:relative;
+}
+.card.glass{backdrop-filter: blur(14px)}
+.card .card-head{display:flex; justify-content:space-between; align-items:flex-end; gap:10px}
+.card .card-head h3{margin:0}
+
+.wide{grid-column: span 12}
+#todo{grid-column: span 6}
+#notes{grid-column: span 6}
+#stats{grid-column: span 4}
+#gallery{grid-column: span 8}
+
+/* Buttons / chips */
+.btn{
+  background:#ffffff; color:#222; border:none; border-radius:12px;
+  padding:10px 14px; font-weight:700; cursor:pointer; transition:.18s;
+}
+.btn:hover{transform: translateY(-1px); box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.btn.ghost{background:transparent; color:var(--text); border:1px solid rgba(255,255,255,.25)}
+.btn.lg{padding:12px 18px; font-size:16px}
+.btn.xs{padding:6px 10px; font-size:12px}
+
+.chip{
+  border:1px solid rgba(255,255,255,.25);
+  background:transparent; color:var(--text);
+  padding:6px 10px; border-radius:999px; cursor:pointer;
+}
+.chip.active{background:rgba(255,255,255,.18)}
+.chip.danger{border-color:rgba(255,0,80,.35); color:#ffd5e0}
+
+/* Pomodoro ring */
+.pomodoro{display:flex; gap:26px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+.ring{position:relative; width:220px; height:220px}
+.ring::before{
+  content:""; position:absolute; inset:0; border-radius:50%;
+  background: conic-gradient(var(--accent) 0deg, rgba(255,255,255,.2) 0deg);
+  mask: radial-gradient(farthest-side, transparent 72%, #000 73%);
+  transition: .3s;
+}
+.ring .ring-fill{display:none} /* kept for JS hook if needed */
+.time{
+  position:absolute; inset:0; display:grid; place-items:center;
+  font-size:44px; font-weight:800; letter-spacing:1px;
+}
+.status{
+  position:absolute; width:100%; bottom:-28px; text-align:center; font-size:13px; color:var(--muted);
+}
+
+.controls{display:flex; gap:10px; flex-wrap:wrap}
+
+/* Todo */
+.todo-input{display:flex; gap:10px; margin:12px 0}
+.todo-input input{
+  flex:1; padding:12px 14px; border-radius:12px;
+  background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.2);
+  color:var(--text); outline:none;
+}
+
+.todo-list{list-style:none; display:flex; flex-direction:column; gap:10px; padding:0; margin:10px 0 0}
+.todo-item{
+  display:grid; grid-template-columns:auto 1fr auto; gap:10px; align-items:center;
+  background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.15); border-radius:12px; padding:10px;
+}
+.todo-item .text.done{opacity:.6; text-decoration: line-through}
+.todo-item .actions{display:flex; gap:6px}
+.icon-btn{
+  background:transparent; color:var(--text); border:1px dashed rgba(255,255,255,.3);
+  border-radius:10px; padding:6px 8px; cursor:pointer
+}
+.icon-btn:hover{background:rgba(255,255,255,.12)}
+
+/* Notes */
+#noteArea{
+  width:100%; min-height:150px; resize:vertical; border-radius:12px;
+  padding:12px 14px;
+  background:rgba(255,255,255,.14); color:var(--text); border:1px solid rgba(255,255,255,.2);
+}
+.right{display:flex; justify-content:flex-end; margin-top:10px}
+
+/* Gallery */
+.gallery{display:grid; grid-template-columns: repeat(2, 1fr); gap:16px}
+.slot{
+  margin:0; display:grid; gap:8px; background:rgba(255,255,255,.08);
+  border:1px dashed rgba(255,255,255,.25); border-radius:16px; padding:10px;
+}
+.slot img{
+  width:100%; height:220px; object-fit:cover; border-radius:12px; background:rgba(255,255,255,.08)
+}
+.slot figcaption{display:flex; justify-content:space-between; align-items:center; gap:10px}
+
+/* Stats */
+.progress{
+  height:16px; width:100%; border-radius:999px; overflow:hidden; background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.2)
+}
+.bar{
+  height:100%; width:0%; background: linear-gradient(90deg, #00e0a1, #60ffe2);
+  transition: width .25s ease;
+}
+
+.center{text-align:center}
+.muted{color:var(--muted)}
+
+.footer{opacity:.75; font-size:12px; text-align:center}
+
+/* Responsive */
+@media (max-width: 1100px){
+  #todo, #notes, #stats, #gallery, .wide{grid-column: span 12}
+  .gallery{grid-template-columns: 1fr}
+}
+.subtask-list {
+  margin-left: 20px;
+  list-style-type: circle;
+}
+
+.subtask-input {
+  margin-left: 20px;
+  margin-top: 5px;
+}
+.out{
+  background:#ffffff; color:#222; border:none; border-radius:12px;
+  padding:10px 14px; font-weight:700; cursor:pointer; transition:.18s;
+}
